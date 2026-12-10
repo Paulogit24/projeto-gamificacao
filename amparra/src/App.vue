@@ -5,7 +5,7 @@ import '../src/style/style.css'
 <template>
   <header>
       <nav>
-        <RouterLink to="/">home</RouterLink>
+        <p><RouterLink to="/"> home </RouterLink> / <RouterLink to="/test"> test </RouterLink></p>
       </nav>
   </header>
 
