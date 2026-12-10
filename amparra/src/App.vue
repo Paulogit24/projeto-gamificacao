@@ -1,4 +1,6 @@
-<script setup></script>
+<script setup>
+import '../src/style/style.css'
+</script>
 
 <template>
   <header>
@@ -10,4 +12,6 @@
 <RouterView />
 </template>
 
-<style scoped></style>
+<style scoped>
+
+</style>
