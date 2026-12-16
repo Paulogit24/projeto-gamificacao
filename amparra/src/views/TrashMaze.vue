@@ -1,10 +1,19 @@
 <template>
-    <div>
-
+  <div>
+    <canvas id="myCanvas" width="650" height="650"></canvas>
+    <div class="button-container">
+      <button class="validbtn" id="Reset">Reset</button>
+      <button class="validbtn" id="MenuBtn">Menu</button>
+      <button class="validbtn" id="maze1">Level 1</button>
+      <button class="invalidbtn" id="maze2">Level 2</button>
+      <button class="invalidbtn" id="maze3">Level 3</button>
     </div>
+  </div>
 </template>
 
 <script>
+export default {
+  mounted() {
 const canvas = document.getElementById("myCanvas");
 const ctx = canvas.getContext("2d");
 const img = new Image();
@@ -62,7 +71,7 @@ let maze1 = {
   ],
   pos: [0, 0], // starting position
   objctive: 3,
-  trash: "/possivel minigame/img/LixoAzul.webp",
+  trash: "/img/LixoAzul.webp",
 };
 let maze2 = {
   maze: [
@@ -82,7 +91,7 @@ let maze2 = {
   ],
   pos: [0, 0], // starting position
   objctive: 4,
-  trash: "/possivel minigame/img/LixoAmarelo.png",
+  trash: "/img/LixoAmarelo.png",
 };
 
 let maze3 = {
@@ -103,7 +112,7 @@ let maze3 = {
   ],
   pos: [0, 0], // starting position;
   objctive: 5,
-  trash: "/possivel minigame/img/LixoVerde.png",
+  trash: "/img/LixoVerde.png",
 };
 
 function resetlvl(level) {
@@ -126,7 +135,7 @@ function resetlvl(level) {
       ],
       pos: [0, 0], // starting position
       objctive: 3,
-      trash: "/possivel minigame/img/LixoAzul.webp",
+      trash: "/img/LixoAzul.webp",
     };
   } else if (level === 2) {
     maze2 = {
@@ -147,7 +156,7 @@ function resetlvl(level) {
       ],
       pos: [0, 0], // starting position
       objctive: 4,
-      trash: "/possivel minigame/img/LixoAmarelo.png",
+      trash: "/img/LixoAmarelo.png",
     };
   } else if (level === 3) {
     maze3 = {
@@ -168,7 +177,7 @@ function resetlvl(level) {
       ],
       pos: [0, 0], // starting position;
       objctive: 5,
-      trash: "/possivel minigame/img/LixoVerde.png",
+      trash: "/img/LixoVerde.png",
     };
   } else {
     maze1 = {
@@ -189,7 +198,7 @@ function resetlvl(level) {
       ],
       pos: [0, 0], // starting position
       objctive: 3,
-      trash: "/possivel minigame/img/LixoAzul.webp",
+      trash: "/img/LixoAzul.webp",
     };
 
     maze2 = {
@@ -210,7 +219,7 @@ function resetlvl(level) {
       ],
       pos: [0, 0], // starting position
       objctive: 4,
-      trash: "/possivel minigame/img/LixoAmarelo.png",
+      trash: "/img/LixoAmarelo.png",
     };
 
     maze3 = {
@@ -231,7 +240,7 @@ function resetlvl(level) {
       ],
       pos: [0, 0], // starting position;
       objctive: 5,
-      trash: "/possivel minigame/img/LixoVerde.png",
+      trash: "/img/LixoVerde.png",
     };
   }
 }
@@ -271,19 +280,19 @@ function drawMaze1() {
   maze1.maze[maze1.pos[0]][maze1.pos[1]] = 2; // mark starting position
   // Cell size
   const cellSize = canvas.height / maze1.maze.length;
-  img.src = "/possivel minigame/img/blue.png";
+  img.src = "/img/blue.png";
   img.onload = function () {
     // x and y are maze grid coordinates multiplied by cell size
     ctx.drawImage(img, cellSize, cellSize, cellSize, cellSize);
   };
   const img2 = new Image();
-  img2.src = "/possivel minigame/img/yellow.jpg";
+  img2.src = "/img/yellow.jpg";
   img2.onload = function () {
     // x and y are maze grid coordinates multiplied by cell size
     ctx.drawImage(img2, cellSize, cellSize, cellSize, cellSize);
   };
   const img3 = new Image();
-  img3.src = "/possivel minigame/img/green.avif";
+  img3.src = "/img/green.avif";
   img3.onload = function () {
     // x and y are maze grid coordinates multiplied by cell size
     ctx.drawImage(img3, cellSize, cellSize, cellSize, cellSize);
@@ -342,19 +351,19 @@ function drawMaze2() {
   maze2.maze[maze2.pos[0]][maze2.pos[1]] = 2; // mark starting position
   // Cell size
   const cellSize = canvas.height / maze2.maze.length;
-  img.src = "/possivel minigame/img/blue.png";
+  img.src = "/img/blue.png";
   img.onload = function () {
     // x and y are maze grid coordinates multiplied by cell size
     ctx.drawImage(img, cellSize, cellSize, cellSize, cellSize);
   };
   const img2 = new Image();
-  img2.src = "/possivel minigame/img/yellow.jpg";
+  img2.src = "/img/yellow.jpg";
   img2.onload = function () {
     // x and y are maze grid coordinates multiplied by cell size
     ctx.drawImage(img2, cellSize, cellSize, cellSize, cellSize);
   };
   const img3 = new Image();
-  img3.src = "/possivel minigame/img/green.avif";
+  img3.src = "/img/green.avif";
   img3.onload = function () {
     // x and y are maze grid coordinates multiplied by cell size
     ctx.drawImage(img3, cellSize, cellSize, cellSize, cellSize);
@@ -414,19 +423,19 @@ function drawMaze3() {
   maze3.maze[maze3.pos[0]][maze3.pos[1]] = 2; // mark starting position
     // Cell size
       const cellSize = canvas.height / maze3.maze.length;
-      img.src = "/possivel minigame/img/blue.png";
+      img.src = "/img/blue.png";
       img.onload = function () {
         // x and y are maze grid coordinates multiplied by cell size
         ctx.drawImage(img, cellSize,  cellSize, cellSize, cellSize);
       };
       const img2 = new Image();
-      img2.src = "/possivel minigame/img/yellow.jpg";
+      img2.src = "/img/yellow.jpg";
       img2.onload = function () {
         // x and y are maze grid coordinates multiplied by cell size
         ctx.drawImage(img2, cellSize,  cellSize, cellSize, cellSize);
       };
       const img3 = new Image();
-      img3.src = "/possivel minigame/img/green.avif";
+      img3.src = "/img/green.avif";
       img3.onload = function () {
         // x and y are maze grid coordinates multiplied by cell size
         ctx.drawImage(img3, cellSize,  cellSize, cellSize, cellSize);
@@ -481,7 +490,7 @@ function failScreen() {
       ctx.fillRect(0, 0, canvas.width, canvas.height);
 
        
-  thinkImg.src = "/possivel minigame/img/think.webp";
+  thinkImg.src = "/img/think.webp";
       ctx.drawImage(thinkImg, 250, 100, 150, 150);
 
       let textfail = "WRONG BIN, TRY AGAIN!!";
@@ -521,13 +530,13 @@ function failScreen() {
   ctx.fillRect(0, canvas.height - 50, canvas.width, 50);
 
   const BushImg = new Image();
-  BushImg.src = "/possivel minigame/img/bush.png";
+  BushImg.src = "/img/bush.png";
   ctx.drawImage(BushImg, 20, 430, 200, 200);
   ctx.drawImage(BushImg, 430, 430, 200, 200);
 
-  partyImg.src = "/possivel minigame/img/partypopper1.png";
+  partyImg.src = "/img/partypopper1.png";
   ctx.drawImage(partyImg, 430, 200, 200, 200);
-  party2Img.src = "/possivel minigame/img/partypopper2.png";
+  party2Img.src = "/img/partypopper2.png";
   ctx.drawImage(party2Img, 20, 200, 200, 200);
 }
 
@@ -627,12 +636,12 @@ function startMenu() {
 
         //draw contentor and bush image
         const BushImg = new Image();
-        BushImg.src = "/possivel minigame/img/bush.png";
+        BushImg.src = "/img/bush.png";
         ctx.drawImage(BushImg, 20, 430, 200, 200);
         ctx.drawImage(BushImg, 430, 430, 200, 200);
 
         const conteinerImg = new Image();
-        conteinerImg.src = "/possivel minigame/img/lixomenu.png";
+        conteinerImg.src = "/img/lixomenu.png";
         ctx.drawImage(conteinerImg, 125, 510, 400, 133);
 
         //ctx.stroke();
@@ -1074,9 +1083,8 @@ addEventListener("keydown", function (event) {
     console.log("maze3", maze3);
   }
 });
-    export default {
-        
-    }
+  },
+};
 </script>
 
 <style lang="scss" scoped>
