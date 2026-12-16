@@ -1,0 +1,2 @@
+cd amparra
+npm run dev
